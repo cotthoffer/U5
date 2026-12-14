@@ -73,7 +73,14 @@ h3 {
 
 
 
+/* Bouton télécharger CV */
 
+.bouton-cv {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
 
 
 
@@ -251,7 +258,7 @@ h3 {
 
 .bloc-projets {
     padding: 15px;
-    background-color: var(--lavande);
+    background-color: var(--vert);
     border-radius: 10px;
 
     flex: 1 1 calc(50% - 15px);
@@ -365,4 +372,162 @@ h3 {
 .bouton-violet:hover {
     background-color: var(--violet);
     transform: translateY(-2px);
+}
+
+
+
+
+
+
+
+/* =========================
+   CONTACT
+========================= */
+
+#Contact {
+    margin-top: 60px;
+    margin-bottom: 30px;
+}
+
+#Contact h2 {
+    color: var(--violet);
+    font-size: 23px;
+    margin-bottom: 30px;
+}
+
+
+/* Conteneur Contact */
+
+#Contact .contact-conteneur {
+    display: grid;
+    grid-template-columns: 475px 180px;
+    gap: 15px;
+
+    width: fit-content;
+    max-width: 670px;
+    margin: auto;
+}
+
+
+
+#Contact .bloc-contact {
+    background-color: var(--lavande);
+    border-radius: 10px;
+    padding: 15px;
+    box-sizing: border-box;
+    height: 110px;
+    width: 100%;
+
+    box-shadow: 0 2px 3px rgba(52, 48, 68, 0.20);
+}
+
+
+
+/* Bloc formulaire */
+
+.formulaire {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    min-height: 110px;
+}
+
+
+
+/* Bouton mail */
+
+.bouton-contact {
+    display: block;
+
+    background-color: var(--violet-fonce);
+    color: var(--fond);
+
+    text-decoration: none;
+    text-align: center;
+
+    padding: 12px 20px;
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 400;
+
+    width: 60%;
+    align-self: center;
+
+    transition: 0.2s;
+}
+
+.bouton-contact:hover {
+    transform: translateY(-2px);
+    background-color: var(--violet-fonce);
+}
+
+
+/* Bloc réseaux sociaux */
+
+.reseaux {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+
+    min-height: 110px;
+}
+
+
+/* Liens réseaux */
+
+.lien-reseau {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+    color: var(--sombre);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lien-reseau img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+
+/* Mentions légales */
+
+.mentions-legales {
+    text-align: center;
+    margin-top: 25px;
+
+    font-size: 8px;
+    color: var(--sombre);
+}
+
+.mentions-legales p {
+    margin: 3px 0;
+}
+
+
+
+
+/* =========================
+   RESPONSIVE CONTACT
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    #Contact .contact-conteneur {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    #Contact .bloc-contact {
+        width: 100%;
+    }
+
 }
