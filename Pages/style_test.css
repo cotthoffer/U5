@@ -1,0 +1,437 @@
+
+/* COULEURS GENERALES */
+
+:root {
+    --fond: #F7F4FC;
+    --violet: #9875F5;
+    --violet-fonce: #7654C8;
+    --lavande: #E6DDF7;
+    --rose: #E8A9A1;
+    --vert: #D6E2DE;
+    --sombre: #343044;
+}
+
+/* PARAMETRES GENERAUX */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--fond);
+    font-family: Arial, sans-serif;
+    color: var(--sombre);
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section {
+    margin-bottom: 45px;
+    padding-top: 15px;
+}
+
+h1, h2 {
+    color: var(--violet);
+    font-weight: 500;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 15px;
+}
+
+
+/* NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    background-color: var(--fond);
+}
+
+.logo {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--sombre);
+    font-size: 12px;
+}
+
+nav a:hover {
+    color: var(--violet);
+}
+
+
+/* ETIQUETTES */
+
+.etiquette {
+    display: inline-block;
+    background-color: var(--rose);
+    color: var(--sombre);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* PRESENTATION */
+
+.presentation {
+    background-color: var(--lavande);
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.presentation p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* PARCOURS */
+
+.timeline {
+    position: relative;
+    padding: 10px 0;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: #D9C9F5;
+}
+
+.etape {
+    width: 50%;
+    display: flex;
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.etape.gauche {
+    justify-content: flex-end;
+    padding-right: 25px;
+}
+
+.etape.droite {
+    margin-left: 50%;
+    padding-left: 25px;
+}
+
+.etape::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background-color: var(--rose);
+    border-radius: 50%;
+    top: 20px;
+}
+
+.etape.gauche::after {
+    right: -4px;
+}
+
+.etape.droite::after {
+    left: -4px;
+}
+
+.carte-parcours {
+    background-color: var(--vert);
+    padding: 15px;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.carte-parcours h3 {
+    margin: 0 0 5px;
+}
+
+.carte-parcours p {
+    font-size: 11px;
+    margin: 0;
+}
+
+
+/* PROJETS */
+
+.grille-projets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.projet {
+    padding: 17px;
+    border-radius: 7px;
+    min-height: 145px;
+}
+
+.projet h3 {
+    margin-top: 15px;
+}
+
+.projet p {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.rose {
+    background-color: var(--rose);
+}
+
+.violet {
+    background-color: #A58AF1;
+}
+
+.vert {
+    background-color: var(--vert);
+}
+
+.lavande {
+    background-color: var(--lavande);
+}
+
+.projet:nth-child(4) {
+    grid-column: 2;
+}
+
+
+/* COMPETENCES */
+
+.competences {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.bloc-competence {
+    background-color: var(--violet-fonce);
+    padding: 15px;
+    border-radius: 7px;
+    color: white;
+}
+
+.bloc-competence h3 {
+    margin-top: 0;
+}
+
+.bloc-competence p {
+    background-color: var(--lavande);
+    color: var(--sombre);
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.objectif {
+    background-color: var(--lavande);
+    margin-top: 15px;
+    padding: 22px;
+    border-radius: 7px;
+    min-height: 100px;
+}
+
+.objectif p {
+    font-size: 12px;
+}
+
+
+/* VEILLE TECHNOLOGIQUE */
+
+.description-veille {
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.grille-veille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.veille {
+    padding: 17px;
+    border-radius: 7px;
+    min-height: 145px;
+}
+
+.veille h3 {
+    margin-top: 15px;
+}
+
+.veille p {
+    font-size: 11px;
+}
+
+.carte-sombre {
+    background-color: var(--sombre);
+    color: white;
+}
+
+.bouton {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 10px 30px;
+    background-color: var(--violet-fonce);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+
+/* CONTACT */
+
+.bloc-contact {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+}
+
+.contact-principal,
+.coordonnees {
+    background-color: var(--vert);
+    padding: 20px;
+    border-radius: 7px;
+}
+
+.contact-principal h3 {
+    margin-top: 15px;
+}
+
+.bouton-contact {
+    display: inline-block;
+    background-color: var(--rose);
+    padding: 9px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: var(--sombre);
+    font-size: 11px;
+}
+
+.coordonnees p {
+    font-size: 12px;
+}
+
+
+/* PIED DE PAGE */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 10px;
+}
+
+
+/* RESPONSIVE : TABLETTES ET MOBILES */
+
+@media screen and (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main {
+        width: 92%;
+    }
+
+    .grille-projets,
+    .grille-veille {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .projet:nth-child(4) {
+        grid-column: auto;
+    }
+
+    .competences {
+        grid-template-columns: 1fr;
+    }
+
+    .bloc-contact {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 450px) {
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .grille-projets,
+    .grille-veille {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline::before {
+        left: 7px;
+    }
+
+    .etape,
+    .etape.droite {
+        width: 100%;
+        margin-left: 0;
+        padding: 0 0 0 25px;
+    }
+
+    .etape.gauche {
+        justify-content: flex-start;
+        padding-right: 0;
+    }
+
+    .etape.gauche::after,
+    .etape.droite::after {
+        left: 3px;
+        right: auto;
+    }
+}

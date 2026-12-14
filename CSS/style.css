@@ -1,0 +1,396 @@
+:root {             /* Couleurs du site définies */
+    --fond: #F7F4FC;
+    --violet: #9875F5;
+    --violet-fonce: #7654C8;
+    --lavande: #E6DDF7;
+    --rose: #E8A9A1;
+    --vert: #D6E2DE;
+    --sombre: #343044;
+}
+
+body {
+    background-color: var(--fond);
+    font-family: 'Manrope', sans-serif;
+}
+
+header {                    /* Barre de nav */
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: auto;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+h2 {
+    color: var(--violet);
+}
+
+h3 {
+    color: var(--sombre);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.logo {
+    font-size: larger;
+    color: var(--sombre);
+    font-weight: bold;
+}
+.liens_nav {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.liens_nav a {    /* propriétés des éléments de la barre de navigation */
+    text-decoration: none;
+    color: var(--sombre);
+}
+.liens_nav a:hover {     /* Bordures qui apparaissent avec souris dessus */
+    box-sizing: border-box;
+    background-color: var(--violet);
+    padding: 4px 8px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #F7F4FC;
+    font-size: 15px;
+    transition: all 0.1s;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.timeline {                 /*conteneur */
+    position: relative; /*positionner des éléments à l'intérieur de ce conteneur par rapport à lui*/
+    max-width: 900px;  /* max 900px de largeur */
+    margin: auto;   /*centre automatiquement la ligne dans le conteneur*/
+}
+
+
+.timeline::before {             /*ligne de la frise*/
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #e7dafa;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    display: grid;   
+    grid-template-columns: 1fr 1fr;   /* divise chaque ligne en deux colonnes de même largeur */
+    align-items: center;
+    position: relative; 
+    min-height: 85px;
+    margin-bottom: 40px;
+}
+
+.contenu {
+    background-color: #d6e3df;
+    border-radius: 9px;
+
+    width: 100%;
+    min-height: 60px;
+    box-sizing: border-box;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    font-size: 12px;
+    box-shadow: 0 2px 3px rgba(52, 48, 68, 0.20);
+}
+
+.contenu p {
+    margin: 4px 0;
+}
+
+.timeline-item.droite .contenu {
+    grid-column: 2;      /*indique que le rectangle doit aller dans la deuxième colonne */
+    margin-left: 40px;
+    width: calc(100% - 40px);
+}
+
+.timeline-item.gauche .contenu {
+    grid-column: 1;
+    margin-right: 40px;
+    width: calc(100% - 40px);
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    background-color: #eaa99e;
+    border-radius: 50%;
+
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+}
+
+
+
+
+
+/* =========================
+   RESPONSIVE - FRISЕ CHRONOLOGIQUE
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .timeline {
+        max-width: 100%;
+        padding-left: 10px;
+    }
+
+    /* Ligne verticale */
+    .timeline::before {
+        left: 12px;
+        transform: none;
+    }
+
+    /* Une seule colonne */
+    .timeline-item {
+        display: grid;
+        grid-template-columns: 1fr;
+        min-height: auto;
+        margin-bottom: 25px;
+    }
+
+    /* Tous les blocs du même côté */
+    .timeline-item.droite .contenu,
+    .timeline-item.gauche .contenu {
+        grid-column: 1;
+        margin-left: 30px;
+        margin-right: 0;
+        width: calc(100% - 30px);
+        
+        /* Ombre identique aux autres vignettes */
+ 
+    }
+
+    /* Points parfaitement alignés sur la ligne */
+    .timeline-item::before {
+        left: 12px;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+
+
+/* =========================
+   BLOCS PROJETS
+========================= */
+
+
+
+/* blocs compétences au début des projets */
+
+.competences-projets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.bloc-competence-projet {
+    flex: 0 0 180px;
+
+    padding: 15px;
+    background-color: var(--lavande);
+    border-radius: 10px;
+    min-height: 135px;
+
+    box-shadow: 0 2px 3px rgba(52, 48, 68, 0.20);
+}
+
+.bloc-competence-projet p {
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 17px;
+}
+
+
+
+
+
+
+
+
+
+
+.projets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.bloc-projets {
+    padding: 15px;
+    background-color: var(--lavande);
+    border-radius: 10px;
+
+    flex: 1 1 calc(50% - 15px);
+
+    min-height: 120px;
+
+    box-shadow: 0 2px 3px rgba(52, 48, 68, 0.20);
+}
+
+.bloc-projets p {
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+   VEILLE TECHNOLOGIQUE
+========================= */
+
+#veille {
+    margin-bottom: 65px;
+}
+
+/* Titre */
+
+#veille h2 {
+    color: var(--violet);
+    font-size: 23px;
+    margin-bottom: 35px;
+}
+
+/* Texte de présentation */
+
+.description-veille {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px auto;
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Grille des articles */
+
+.articles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.bloc-article {
+    flex: 0 0 180px;
+
+    background-color: var(--lavande);
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 125px;
+
+    box-shadow: 0 2px 3px rgba(52, 48, 68, 0.20);
+}
+
+.bloc-article p {
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 17px;
+}
+
+
+
+
+/* Bouton */
+
+.bouton-articles {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.bouton-violet {
+    display: inline-block;
+
+    background-color: var(--violet-fonce);
+    color: white;
+
+    text-decoration: none;
+    text-align: center;
+
+    width: 210px;
+    padding: 10px;
+
+    border-radius: 9px;
+    font-size: 11px;
+
+    transition: 0.2s;
+
+    box-shadow: 0 2px 4px rgba(52, 48, 68, 0.20);
+}
+
+/* Effet au survol */
+
+.bouton-violet:hover {
+    background-color: var(--violet);
+    transform: translateY(-2px);
+}
+
+
+
+/* =========================
+   RESPONSIVE - VEILLE
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .articles {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .bloc-article {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 400px;
+        box-sizing: border-box;
+    }
+}
