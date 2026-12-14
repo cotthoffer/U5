@@ -162,16 +162,11 @@ h3 {
 
 
 
-
-/* =========================
-   RESPONSIVE - FRISЕ CHRONOLOGIQUE
-========================= */
-
 @media screen and (max-width: 768px) {
 
     .timeline {
         max-width: 100%;
-        padding-left: 10px;
+        padding-left: 0;
     }
 
     /* Ligne verticale */
@@ -180,27 +175,24 @@ h3 {
         transform: none;
     }
 
-    /* Une seule colonne */
     .timeline-item {
         display: grid;
         grid-template-columns: 1fr;
         min-height: auto;
         margin-bottom: 25px;
+        position: relative;
     }
 
-    /* Tous les blocs du même côté */
+    /* Blocs tous du même côté */
     .timeline-item.droite .contenu,
     .timeline-item.gauche .contenu {
         grid-column: 1;
         margin-left: 30px;
         margin-right: 0;
         width: calc(100% - 30px);
-        
-        /* Ombre identique aux autres vignettes */
- 
     }
 
-    /* Points parfaitement alignés sur la ligne */
+    /* Points alignés sur la ligne */
     .timeline-item::before {
         left: 12px;
         top: 50%;
@@ -223,15 +215,16 @@ h3 {
     flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
+
+    margin-bottom: 40px; /* Espace entre compétences et projets */
 }
 
 .bloc-competence-projet {
-    flex: 0 0 180px;
-
+    flex: 0 0 200px;
     padding: 15px;
     background-color: var(--lavande);
     border-radius: 10px;
-    min-height: 135px;
+    min-height: 125px;
 
     box-shadow: 0 2px 3px rgba(52, 48, 68, 0.20);
 }
@@ -247,14 +240,13 @@ h3 {
 
 
 
-
-
-
-
 .projets {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
+
+    max-width: 860px;
+    margin: auto;
 }
 
 .bloc-projets {
@@ -320,13 +312,14 @@ h3 {
 }
 
 .bloc-article {
-    flex: 0 0 180px;
+    width: 200px;
+    flex: 0 0 200px;
+    box-sizing: border-box;
 
     background-color: var(--lavande);
     padding: 15px;
     border-radius: 10px;
     min-height: 125px;
-
     box-shadow: 0 2px 3px rgba(52, 48, 68, 0.20);
 }
 
@@ -372,25 +365,4 @@ h3 {
 .bouton-violet:hover {
     background-color: var(--violet);
     transform: translateY(-2px);
-}
-
-
-
-/* =========================
-   RESPONSIVE - VEILLE
-========================= */
-
-@media screen and (max-width: 768px) {
-
-    .articles {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .bloc-article {
-        flex: 1 1 auto;
-        width: 100%;
-        max-width: 400px;
-        box-sizing: border-box;
-    }
 }
