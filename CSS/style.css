@@ -6,32 +6,59 @@
     --rose: #E8A9A1;
     --vert: #D6E2DE;
     --sombre: #343044;
+
+    --largeur-site: 1100px;
 }
+
+
+main {
+    width: 90%;
+    max-width: var(--largeur-site);
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
 
 body {
     background-color: var(--fond);
     font-family: 'Manrope', sans-serif;
+    width: 90%;
+    max-width: var(--largeur-site);
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
-header {                    /* Barre de nav */
+header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    margin: auto;
     align-items: center;
     flex-wrap: wrap;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background-color: var(--fond);
+    padding: 10px 0;
+
+    border-bottom: 1px solid var(--lavande);
 }
 
 h2 {
     color: var(--violet);
+    text-align: center;
 }
 
 h3 {
     color: var(--sombre);
+    text-align: center;
 }
 
 
-
+p {
+    text-align: center;
+}
 
 
 
